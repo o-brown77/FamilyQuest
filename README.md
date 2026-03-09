@@ -1,73 +1,32 @@
-# React + TypeScript + Vite
+# FamilyQuest 🏰
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**FamilyQuest** — это интерактивное веб-приложение для управления семейными задачами и мотивации. Проект позволяет родителям создавать "квестов" (домашние обязанности), а детям — выполнять их, зарабатывать баллы и обменивать их на реальные награды в встроенном магазине.
 
-Currently, two official plugins are available:
+Приложение разрабатывалось как демонстрация навыков работы с современным стеком фронтенд-разработки, управления глобальным состоянием и проектирования интерфейсов на основе ролей (Role-Based Access Control).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Ключевые особенности
 
-## React Compiler
+- 👨‍👩‍👧 **Ролевая система (Симулятор профилей):** Мгновенное переключение между интерфейсом Родителя (управление) и Ребенка (выполнение).
+- ✅ **Жизненный цикл задач:** Создание квестов -> Отправка на проверку -> Подтверждение родителем -> Начисление баллов.
+- 🎁 **Магазин наград:** Интерактивная витрина, где дети могут тратить заработанные баллы, а родители — добавлять новые товары.
+- 🔔 **Система уведомлений:** Лента событий для отслеживания покупок в магазине (доступна только родителям).
+- 💾 **Сохранение данных:** Интеграция с `localStorage` браузера — прогресс, баллы и задачи не пропадают при обновлении страницы.
+- 📚 **Строгая документация:** Весь код, компоненты и бизнес-логика покрыты комментариями по стандарту **JSDoc**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠 Технологический стек
 
-## Expanding the ESLint configuration
+- **Frontend:** React 18 (Functional Components, Hooks)
+- **Language:** TypeScript (Strict typing, Interfaces)
+- **State Management:** Zustand (+ middleware `persist` для LocalStorage)
+- **Build Tool:** Vite (Оптимизированная и быстрая сборка)
+- **Styling:** CSS3 / Inline Styles
+- **ID Generation:** `uuid`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📦 Установка и запуск
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Чтобы развернуть проект локально на вашем компьютере, выполните следующие шаги:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Склонируйте репозиторий:
+   ```bash
+   git clone [https://github.com/o-brown77/FamilyQuest.git](https://github.com/o-brown77/FamilyQuest.git)
+   ```

@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { useAppStore } from "../store/useAppStore";
 
-// Компонент для отображения магазина наград и формы их добавления.
-// Осуществляет проверку роли пользователя для условного рендеринга элементов управления.
+/**
+ * Компонент магазина наград и панели управления товарами.
+ * Осуществляет условный рендеринг на основе текущей роли (Role Based Access Control):
+ * - Пользователям с ролью "parent" предоставляется интерфейс для инициализации новых товаров.
+ * - Пользователям с ролью "child" предоставляется возможность совершать транзакции при достаточном балансе.
+ *
+ * @returns {JSX.Element} Пользовательский интерфейс магазина наград.
+ */
 export const RewardStore = () => {
   const rewards = useAppStore((state) => state.rewards);
   const users = useAppStore((state) => state.users);
@@ -10,15 +16,12 @@ export const RewardStore = () => {
   const addReward = useAppStore((state) => state.addReward);
   const activeUserId = useAppStore((state) => state.activeUserId);
 
-  // Идентификация текущего активного пользователя и данных ребенка.
   const activeUser = users.find((u) => u.id === activeUserId);
   const child = users.find((u) => u.id === "child-1");
 
-  // Локальное состояние для управления полями ввода новой награды.
   const [newTitle, setNewTitle] = useState("");
   const [newCost, setNewCost] = useState<number>(50);
 
-  // Обработчик события покупки награды.
   const handlePurchase = (rewardId: string, cost: number) => {
     if (!child || child.balance < cost) {
       alert("Недостаточно баллов для покупки этой награды.");
@@ -28,8 +31,6 @@ export const RewardStore = () => {
     alert("Товар успешно приобретен.");
   };
 
-  // Обработчик события отправки формы добавления товара.
-  // Валидирует введенные данные перед вызовом метода хранилища.
   const handleAddReward = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || newCost <= 0) {
@@ -51,7 +52,6 @@ export const RewardStore = () => {
     >
       <h2>Магазин наград 🎁</h2>
 
-      {/* Условный рендеринг: форма отображается только для профиля родителя */}
       {activeUser?.role === "parent" && (
         <form
           onSubmit={handleAddReward}
@@ -108,7 +108,6 @@ export const RewardStore = () => {
               <strong>Стоимость:</strong> {reward.cost} баллов
             </p>
 
-            {/* Кнопка покупки отображается только для профиля ребенка */}
             {activeUser?.role === "child" && child && (
               <button
                 onClick={() => handlePurchase(reward.id, reward.cost)}
@@ -126,7 +125,6 @@ export const RewardStore = () => {
               </button>
             )}
 
-            {/* Заглушка для родителя */}
             {activeUser?.role === "parent" && (
               <span
                 style={{

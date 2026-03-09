@@ -1,5 +1,13 @@
 import { useAppStore } from "../store/useAppStore";
 
+/**
+ * Компонент панели системных уведомлений.
+ * Отвечает за вывод системных логов и событий (например, приобретение наград).
+ * Рендеринг компонента разрешен исключительно для профилей с ролью "parent".
+ * Поддерживает функциональность локального удаления (сокрытия) прочитанных уведомлений.
+ *
+ * @returns {JSX.Element | null} Блок уведомлений или `null` при их отсутствии/несоответствии прав доступа.
+ */
 export const Notifications = () => {
   const notifications = useAppStore((state) => state.notifications);
   const activeUserId = useAppStore((state) => state.activeUserId);
@@ -8,7 +16,6 @@ export const Notifications = () => {
   );
   const dismissNotification = useAppStore((state) => state.dismissNotification);
 
-  // Компонент отображается только для родителя и только если есть уведомления
   if (activeUser?.role !== "parent" || notifications.length === 0) return null;
 
   return (

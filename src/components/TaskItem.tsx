@@ -5,6 +5,16 @@ interface TaskItemProps {
   task: Task;
 }
 
+/**
+ * Компонент отдельной задачи (квеста).
+ * Визуализирует метаданные задачи (название, описание, стоимость) и предоставляет
+ * контекстные элементы управления в зависимости от статуса жизненного цикла задачи
+ * (open -> review -> completed) и прав доступа текущего пользователя.
+ *
+ * @param {TaskItemProps} props - Свойства компонента.
+ * @param {Task} props.task - Объект данных задачи.
+ * @returns {JSX.Element} Интерактивная карточка задачи.
+ */
 export const TaskItem = ({ task }: TaskItemProps) => {
   const activeUserId = useAppStore((state) => state.activeUserId);
   const activeUser = useAppStore((state) =>
@@ -40,7 +50,6 @@ export const TaskItem = ({ task }: TaskItemProps) => {
           </p>
         </div>
 
-        {/* Кнопка удаления доступна только родителю */}
         {activeUser?.role === "parent" && (
           <button
             onClick={() => deleteTask(task.id)}

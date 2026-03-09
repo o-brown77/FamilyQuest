@@ -6,6 +6,13 @@ import { RewardStore } from "./components/RewardStore";
 import { Notifications } from "./components/Notifications";
 import { useAppStore } from "./store/useAppStore";
 
+/**
+ * Корневой компонент приложения FamilyQuest.
+ * Отвечает за общую компоновку интерфейса и симуляцию маршрутизации на основе ролей (переключение профилей).
+ * Объединяет в себе профиль пользователя, уведомления, форму создания задач, список квестов и магазин наград.
+ *
+ * @returns {JSX.Element} Главный контейнер приложения.
+ */
 function App() {
   const activeUserId = useAppStore((state) => state.activeUserId);
   const setActiveUser = useAppStore((state) => state.setActiveUser);
@@ -53,7 +60,6 @@ function App() {
 
       <UserProfile />
 
-      {/* Панель уведомлений (видна только родителю) */}
       <Notifications />
 
       {activeUser?.role === "parent" && <TaskForm />}

@@ -1,14 +1,20 @@
 import { useState } from "react";
 import { useAppStore } from "../store/useAppStore";
 
-// Компонент формы для создания новых квестов (задач).
+/**
+ * Компонент формы для инициализации новых задач (квестов).
+ * Обеспечивает пользовательский интерфейс для ввода названия, описания и стоимости задачи.
+ * Осуществляет валидацию введенных данных и их последующую передачу в метод глобального хранилища.
+ *
+ * @returns {JSX.Element} Форма создания задачи.
+ */
+
 export const TaskForm = () => {
   const addTask = useAppStore((state) => state.addTask);
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
-  // Строго типизируем как число
   const [points, setPoints] = useState<number>(10);
 
   const [assigneeId] = useState("child-1");
@@ -55,6 +61,12 @@ export const TaskForm = () => {
         placeholder="Подробное описание задачи"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
+        style={{
+          resize: "vertical",
+          minHeight: "80px",
+          padding: "8px",
+          fontFamily: "inherit",
+        }}
       />
 
       <label>
@@ -64,15 +76,11 @@ export const TaskForm = () => {
           inputMode="numeric"
           value={points}
           onChange={(e) => {
-            // Удаляем все символы, кроме цифр
             const val = e.target.value.replace(/\D/g, "");
 
-            // Если поле полностью очищено, принудительно ставим 0
             if (val === "") {
               setPoints(0);
             } else {
-              // parseInt переводит строку в число, автоматически отсекая любые нули в начале
-              // "0000" станет 0, "0123" станет 123
               setPoints(parseInt(val, 10));
             }
           }}
